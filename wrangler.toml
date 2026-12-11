@@ -1,0 +1,29 @@
+name = "llm-gateway"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# قاعدة البيانات (D1). محليًا مش محتاج تغيّر الـ id.
+# لما تعمل حساب Cloudflare: npx wrangler d1 create llm-gateway
+# وحط الـ database_id اللي هيطلع هنا.
+[[d1_databases]]
+binding = "DB"
+database_name = "llm-gateway"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+DEFAULT_TENANT = "t_default"
+MAX_ATTEMPTS = "5"
+COOLDOWN_429_SECONDS = "60"
+COOLDOWN_AUTH_SECONDS = "600"
+
+# عناوين المزودين (بتتغيّر في الاختبار لمخدم وهمي محلي)
+OPENAI_BASE_URL = "https://api.openai.com/v1"
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+GROQ_BASE_URL = "https://api.groq.com/openai/v1"
+GOOGLE_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
+ANTHROPIC_BASE_URL = "https://api.anthropic.com"
+
+# الأسرار (MASTER_KEY و ADMIN_TOKEN) مش بتتحط هنا.
+# محليًا: في ملف .dev.vars
+# على Cloudflare: npx wrangler secret put MASTER_KEY
