@@ -1,4 +1,4 @@
-name = "llm-gateway"
+name = "ingobia-api-key"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
 workers_dev = true
@@ -8,7 +8,7 @@ workers_dev = true
 # وحط الـ database_id اللي هيطلع هنا.
 [[d1_databases]]
 binding = "DB"
-database_name = "llm-gateway"
+database_name = "ingobia-api-key"
 database_id = "00000000-0000-0000-0000-000000000000"
 
 [vars]
