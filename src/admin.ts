@@ -257,6 +257,14 @@ code{background:#0b0f14;border:1px solid var(--line);border-radius:6px;padding:1
 
     <section id="t-gw">
       <div class="card">
+        <h3 style="margin-top:0">عنوان البوابة</h3>
+        <div class="mono" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <code id="base-url" style="font-size:14px">https://ingobia-api-key.a7med3bker.workers.dev/v1</code>
+          <button class="act" onclick="copyEl('base-url',this)">نسخ</button>
+        </div>
+        <p class="muted" style="margin-bottom:0">أي تطبيق بيتكلم بصيغة OpenAI بياخد العنوان ده + مفتاح sk-gw-.</p>
+      </div>
+      <div class="card">
         <h3 style="margin-top:0">مفتاح بوابة جديد</h3>
         <div class="row">
           <div><label class="muted">الاسم</label><input id="g-name" placeholder="مثلاً: تطبيقي"></div>
@@ -427,13 +435,34 @@ async function saveModel(p,t,reset){
   await api('models', {method:'POST', body: JSON.stringify(body)});
   boot();
 }
+function copyEl(id, btn){
+  var el = document.getElementById(id);
+  if (!el) return;
+  var txt = (el.innerText || el.textContent || '').trim();
+  var label = btn ? btn.textContent : '';
+  function done(){ if(!btn) return; btn.textContent = 'اتنسخ'; setTimeout(function(){ btn.textContent = label; }, 2000); }
+  function fallback(){
+    try {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      var ok = document.execCommand('copy');
+      sel.removeAllRanges();
+      if (ok) done();
+    } catch (e) {}
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done, fallback);
+  } else {
+    fallback();
+  }
+}
 async function addGw(){
   var j = await api('gateway-keys', {method:'POST', body: JSON.stringify({
     name: document.getElementById('g-name').value || 'key',
     rpm_limit: Number(document.getElementById('g-rpm').value||60),
     daily_token_limit: Number(document.getElementById('g-day').value||1000000)
   })});
-  document.getElementById('gw-out').innerHTML = 'المفتاح (هيظهر مرة واحدة بس): <br><code style="font-size:15px">'+esc(j.key)+'</code>';
+  document.getElementById('gw-out').innerHTML = 'المفتاح (هيظهر مرة واحدة بس): <br><code id="gw-code" style="font-size:15px">'+esc(j.key)+'</code> <button class="act" onclick="copyEl(\'gw-code\',this)">نسخ</button>';
   boot();
 }
 async function addFb(){
