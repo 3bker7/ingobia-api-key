@@ -9,7 +9,7 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "ingobia-api-key"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "abe6ac3c-4659-4b1c-ac80-be426c3a2501"
 
 [vars]
 DEFAULT_TENANT = "t_default"
