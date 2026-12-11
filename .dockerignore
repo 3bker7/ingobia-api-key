@@ -1,0 +1,6 @@
+node_modules
+.wrangler
+.git
+.dev.vars
+test/transcript.md
+docs
