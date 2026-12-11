@@ -1,0 +1,19 @@
+{
+  "name": "llm-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "بوابة API موحدة بشكل OpenAI مع تجميع مفاتيح المزودين ودوران تلقائي",
+  "scripts": {
+    "db:init": "wrangler d1 execute llm-gateway --local --file=schema.sql",
+    "db:init:remote": "wrangler d1 execute llm-gateway --remote --file=schema.sql",
+    "dev": "wrangler dev --port 8787 --ip 127.0.0.1",
+    "start": "npm run db:init && npm run dev",
+    "deploy": "wrangler deploy",
+    "test": "bash test/run-tests.sh"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0",
+    "wrangler": "^4.0.0"
+  }
+}
