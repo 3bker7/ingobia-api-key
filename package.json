@@ -1,12 +1,12 @@
 {
-  "name": "llm-gateway",
+  "name": "ingobia-api-key",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "بوابة API موحدة بشكل OpenAI مع تجميع مفاتيح المزودين ودوران تلقائي",
   "scripts": {
-    "db:init": "wrangler d1 execute llm-gateway --local --file=schema.sql",
-    "db:init:remote": "wrangler d1 execute llm-gateway --remote --file=schema.sql",
+    "db:init": "wrangler d1 execute ingobia-api-key --local --file=schema.sql",
+    "db:init:remote": "wrangler d1 execute ingobia-api-key --remote --file=schema.sql",
     "dev": "wrangler dev --port 8787 --ip 127.0.0.1",
     "start": "npm run db:init && npm run dev",
     "deploy": "wrangler deploy",
