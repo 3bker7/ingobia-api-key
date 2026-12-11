@@ -165,7 +165,7 @@ export async function handleAdmin(request: Request, env: any, ctx: any): Promise
 const ADMIN_HTML = String.raw`<!doctype html>
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>بوابة المفاتيح — لوحة التحكم</title>
+<title>Ingobia API Key — لوحة التحكم</title>
 <style>
 :root{--bg:#0e1116;--panel:#161b23;--line:#232a35;--txt:#e6edf3;--muted:#8b97a8;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--acc:#4493f8}
 *{box-sizing:border-box}
@@ -197,7 +197,7 @@ code{background:#0b0f14;border:1px solid var(--line);border-radius:6px;padding:1
 </style></head>
 <body>
 <header>
-  <h1>بوابة المفاتيح</h1>
+  <h1>Ingobia API Key</h1>
   <span class="chip">طلبات <b id="c-req">—</b></span>
   <span class="chip">فشل <b id="c-fail">—</b></span>
   <span class="chip">تكلفة تقديرية <b id="c-cost">—</b></span>
