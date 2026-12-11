@@ -1,0 +1,131 @@
+{
+  "updated_at": "2026-12-11",
+  "rule": {
+    "balanced": "الموديل اللي المزود نفسه بيوصفه كتوازن بين الذكاء والتكلفة أو كأفضل مزيج بين السرعة والذكاء، في صفحة موديلاته أو أسعاره. لو المزود مش بيوصف كده، الوسيط السعري بين موديلاته النصية.",
+    "cheap": "أرخص موديل نصي في الجيل الحالي عند المزود.",
+    "best": "أقوى موديل نصي في الجيل الحالي عند المزود.",
+    "blend": "التكلفة المختلطة = (3 × سعر الإدخال + 1 × سعر الإخراج) ÷ 4 — للترتيب بين المزودين",
+    "excluded": "موديلات الصور والصوت والريل-تايم والتضمين والموديلات المتقاعدة",
+    "note": "الأسعار بالدولار لكل مليون توكن. كل قيمة هنا اتقرأت من صفحة المزود بتاريخ verified_at. اللي مكتوب null معناه مش متحقق منه، مش صفر."
+  },
+  "providers": {
+    "openai": {
+      "source_url": "https://platform.openai.com/docs/models",
+      "pricing_url": "https://platform.openai.com/docs/pricing",
+      "verified_at": "2026-12-11",
+      "basis": "صفحة موديلات OpenAI نفسها بتقول: استخدم GPT-6.2 Sol لو عايز توازن بين الذكاء والتكلفة، وAstra هو الفلاجشيب، وLuna للاستخدام الرخيص عالي الحجم.",
+      "models": {
+        "cheap": {
+          "id": "gpt-6-luna",
+          "input_per_mtok": 0.05,
+          "output_per_mtok": 0.25,
+          "context_tokens": null,
+          "id_verified": true,
+          "quality_note": "أرخص موديل نصي عند OpenAI، للاستخدام الكبير — أقل قدرة."
+        },
+        "balanced": {
+          "id": "gpt-6.2-sol",
+          "input_per_mtok": 2.0,
+          "output_per_mtok": 10.0,
+          "context_tokens": 1050000,
+          "id_verified": true,
+          "quality_note": "OpenAI بتوصفه بنفسها كتوازن بين الذكاء والتكلفة."
+        },
+        "best": {
+          "id": "gpt-6.2-astra",
+          "input_per_mtok": 8.0,
+          "output_per_mtok": 40.0,
+          "context_tokens": 1050000,
+          "id_verified": true,
+          "quality_note": "أقوى موديل عند OpenAI للمهام الصعبة."
+        }
+      }
+    },
+    "google": {
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "pricing_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "verified_at": "2026-12-11",
+      "basis": "جوجل بتوصف Hydrogen بإنه ذكاء متقدم للكل مع سرعة وكفاءة للكود اليومي وسير عمل الوكلاء (الاستخدام العام)، وNeon بإنه ذكاء بمستوى الحدود للمهام المعقدة، وCarbon بأنه أقوى موديل استدلال. 3.8 Flash هو أرخص موديل نصي في الجيل الحالي (سعره هيتضاعف من 1 يناير 2027).",
+      "models": {
+        "cheap": {
+          "id": "gemini-3.8-flash",
+          "input_per_mtok": 0.75,
+          "output_per_mtok": 3.75,
+          "context_tokens": null,
+          "id_verified": true,
+          "quality_note": "أرخص موديل نصي حالي. السعر بيبقى 1.50/7.50 من 1 يناير 2027."
+        },
+        "balanced": {
+          "id": "gemini-4-hydrogen",
+          "input_per_mtok": 1.5,
+          "output_per_mtok": 7.5,
+          "context_tokens": 1000000,
+          "id_verified": true,
+          "quality_note": "ذكاء متقدم للاستخدام اليومي والوكلاء، بسرعة وكفاءة."
+        },
+        "best": {
+          "id": "gemini-4-carbon",
+          "input_per_mtok": 4.0,
+          "output_per_mtok": 20.0,
+          "context_tokens": 1000000,
+          "id_verified": true,
+          "quality_note": "أقوى موديل استدلال عند جوجل. (Neon أرخص منه وبمستوى قريب.)"
+        }
+      }
+    },
+    "anthropic": {
+      "source_url": "https://docs.claude.com/en/docs/about-claude/pricing",
+      "pricing_url": "https://docs.claude.com/en/docs/about-claude/models/overview",
+      "verified_at": "2026-12-11",
+      "basis": "Anthropic بتوصف Sonnet 5.5 بإنه أفضل مزيج بين السرعة والذكاء، وHaiku 5.5 للمهام عالية الحجم والحساسة للسرعة، وFable 5.2 للمهام الاستدلالية الطويلة.",
+      "models": {
+        "cheap": {
+          "id": "claude-haiku-5-5",
+          "input_per_mtok": 0.1,
+          "output_per_mtok": 0.5,
+          "context_tokens": 1000000,
+          "id_verified": false,
+          "quality_note": "للمهام عالية الحجم. السعر بيبقى 0.50/2.50 للطلبات فوق 100 ألف توكن."
+        },
+        "balanced": {
+          "id": "claude-sonnet-5-5",
+          "input_per_mtok": 2.0,
+          "output_per_mtok": 10.0,
+          "context_tokens": 1000000,
+          "id_verified": false,
+          "quality_note": "أفضل مزيج بين السرعة والذكاء حسب Anthropic."
+        },
+        "best": {
+          "id": "claude-fable-5-2",
+          "input_per_mtok": 8.0,
+          "output_per_mtok": 40.0,
+          "context_tokens": 1000000,
+          "id_verified": false,
+          "quality_note": "للاستدلال الثقيل والمهام الطويلة. (Opus 5.5 أرخص: 4/20.)"
+        }
+      }
+    },
+    "groq": {
+      "source_url": "https://console.groq.com/docs/models",
+      "pricing_url": "https://groq.com/pricing",
+      "verified_at": null,
+      "basis": "صفحة أسعار Groq محتاجة تسجيل دخول/جافاسكريبت ومقدرتش أتحقق من الأسعار ولا أسماء الـid الرسمية. املأها من console.groq.com/pricing. لحد ما تملأها، Groq مش داخل في سلاسل cheap/balanced/best لكن لسه ينفع تكتب groq/اسم-الموديل صريح.",
+      "models": {
+        "cheap": null,
+        "balanced": null,
+        "best": null
+      }
+    },
+    "openrouter": {
+      "source_url": "https://openrouter.ai/models",
+      "pricing_url": "https://openrouter.ai/models",
+      "verified_at": null,
+      "basis": "OpenRouter مجمّع وأسعاره لكل موديل على حدة وبتتغير. مش متحقق منه. ينفع تكتب openrouter/اسم-الموديل صريح، أو تحدد الموديل من اللوحة.",
+      "models": {
+        "cheap": null,
+        "balanced": null,
+        "best": null
+      }
+    }
+  }
+}
