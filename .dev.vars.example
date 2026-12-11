@@ -1,0 +1,8 @@
+# انسخ الملف ده لـ .dev.vars  (cp .dev.vars.example .dev.vars)
+# MASTER_KEY: 32 بايت base64. ولّد واحدة جديدة بالأمر:
+#   node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+# ملاحظة: لو غيّرت MASTER_KEY بعد ما خزنت مفاتيح، المفاتيح القديمة مش هتتقرأ.
+MASTER_KEY="PUT_A_FRESH_32_BYTE_BASE64_KEY_HERE"
+
+# توكن لوحة التحكم (اختار أي كلمة سر طويلة)
+ADMIN_TOKEN="change-me-to-a-long-random-string"
