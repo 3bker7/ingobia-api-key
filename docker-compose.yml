@@ -1,0 +1,20 @@
+# تشغيل البوابة محليًا في أمر واحد (محتاج Docker)
+#
+#   1) cp .dev.vars.example .dev.vars   وحط MASTER_KEY و ADMIN_TOKEN
+#   2) docker compose up
+#   3) افتح http://127.0.0.1:8787/admin
+services:
+  gateway:
+    image: node:22-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "8787:8787"
+    environment:
+      CLOUDFLARE_TELEMETRY_DISABLED: "1"
+      WRANGLER_SEND_METRICS: "false"
+    command: >
+      sh -c "npm install --no-audit --no-fund &&
+             npx wrangler d1 execute llm-gateway --local --file=schema.sql &&
+             npx wrangler dev --port 8787 --ip 0.0.0.0"
